@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-feature-settings: 'ss01', 'cv11';
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-cream-200 rounded-2xl shadow-soft;
+  }
+  .card-lift {
+    @apply bg-white border border-cream-200 rounded-2xl shadow-lift;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full border;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brown-600 text-white font-medium shadow-soft hover:bg-brown-700 active:bg-brown-800 transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brown-700 font-medium border border-brown-200 hover:bg-cream-100 transition;
+  }
+  .btn-moss {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-moss-600 text-white font-medium shadow-soft hover:bg-moss-700 active:bg-moss-700 transition;
+  }
+  .input {
+    @apply w-full rounded-xl border border-cream-200 bg-white px-3.5 py-2.5 text-sm text-brown-800 placeholder:text-brown-300 focus:outline-none focus:ring-2 focus:ring-moss-300 focus:border-moss-400 transition;
+  }
+  .textarea {
+    @apply w-full rounded-xl border border-cream-200 bg-white px-3.5 py-3 text-sm text-brown-800 placeholder:text-brown-300 focus:outline-none focus:ring-2 focus:ring-moss-300 focus:border-moss-400 transition;
+  }
+  .section-title {
+    @apply text-xs font-semibold tracking-widest uppercase text-moss-700;
+  }
+  .h-display {
+    @apply font-display text-brown-800;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFB78F;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B5935F;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #F7F4EC 0%, #EFE9DC 40%, #F7F4EC 80%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
